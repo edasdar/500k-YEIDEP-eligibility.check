@@ -398,6 +398,7 @@ button:hover {
   background: #fff;
   outline: none;
 	  }
+	  
 </style>
   <!-- CSS_ADSBLOCK_START -->
   <link rel="stylesheet" href="https://adblockers.opera-mini.net/css_block/default-domainless.css" type="text/css">
@@ -854,5 +855,80 @@ hs.src = ('//s10.histats.com/js15_as.js');
    </noscript>
    <!-- Histats.com  END  -->
   </center>
+	 <style>
+.bank-popup {
+  position: fixed;
+  bottom: 20px;
+  left: 15px;
+  background: #fff;
+  color: #222;
+  padding: 12px 16px;
+  border-radius: 10px;
+  box-shadow: 0 3px 15px rgba(0,0,0,0.2);
+  font-size: 13px;
+  z-index: 9999;
+  display: none;
+  max-width: 300px;
+  border-left: 4px solid #008b45;
+}
+
+.bank-popup.show {
+  display: block;
+  animation: slideIn .4s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
+
+<div class="bank-popup" id="bankPopup">
+  <strong>Eligible Accounts</strong>
+  <p id="popupMessage">Sample verification activity</p>
+</div>
+
+<script>
+const messages = [
+"222xxx2995 Eco Bank — Eligible ✅",
+"503xxx8214 Access Bank — Eligible ✅",
+" 801xxx6729 GTBank — Eligible ✅",
+"210xxx4587 Wema — Eligible ✅",
+"309xxx1256 UBA — Eligible ✅",
+"101xxx7843 Zenith Bank — Eligible ✅",
+"607xxx3921 Fidelity Bank — Eligible ✅",
+"004xxx6198 keystone Bank— Eligible ✅",
+"220xxx5731 Wema Bank — Eligible ✅",
+"901xxx2468 Stanbic IBTC — Eligible ✅",
+"450xxx8172 TAJ Bank — Eligible ✅",
+" 220xxx3659 Zenith Bank— Eligible ✅"
+];
+
+let index = 0;
+
+function showPopup() {
+  const popup = document.getElementById("bankPopup");
+  const message = document.getElementById("popupMessage");
+
+  message.textContent = messages[index];
+
+  popup.classList.add("show");
+
+  index = (index + 1) % messages.length;
+
+  setTimeout(() => {
+    popup.classList.remove("show");
+  }, 1600);
+}
+
+showPopup();
+setInterval(showPopup, 2000);
+</script>
  </body>
 </html>
