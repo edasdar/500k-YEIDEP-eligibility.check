@@ -933,43 +933,46 @@ setInterval(showPopup, 2000);
 	 
 
 
+
 <style>
-.bank-popup {
+/* SECOND IMAGE NOTIFICATION */
+.image-alert-popup {
   position: fixed;
-  top: 20px;
-  left: 15px;
+  bottom: 20px;
   right: 15px;
-  background: #fff;
+  width: 260px;
+  max-width: calc(100vw - 30px);
+  background: #ffffff;
   color: #222;
   padding: 10px;
   border-radius: 10px;
-  box-shadow: 0 3px 15px rgba(0,0,0,0.2);
-  font-size: 13px;
-  z-index: 99999;
-  display: none;
+  box-shadow: 0 3px 18px rgba(0,0,0,0.22);
   border-left: 4px solid #008b45;
-  max-width: 350px;
+  font-size: 13px;
+  z-index: 99998;
+  display: none;
+  box-sizing: border-box;
 }
 
-.bank-popup.show {
+.image-alert-popup.active {
   display: block;
-  animation: slideIn .4s ease;
+  animation: imageAlertSlide .4s ease;
 }
 
-.bank-popup img {
+.image-alert-popup img {
   width: 100%;
   height: auto;
-  max-height: 220px;
+  max-height: 180px;
   object-fit: contain;
   display: block;
   border-radius: 6px;
   margin-top: 8px;
 }
 
-@keyframes slideIn {
+@keyframes imageAlertSlide {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(25px);
   }
   to {
     opacity: 1;
@@ -978,45 +981,74 @@ setInterval(showPopup, 2000);
 }
 </style>
 
-<div class="bank-popup" id="bankPopup">
+<!-- IMAGE NOTIFICATION -->
+<div class="image-alert-popup" id="imageAlertPopup">
   <strong>Eligible Accounts</strong>
-  <img id="popupImage" src="" alt="Verification notification">
+  <img id="imageAlertPhoto"
+       src=""
+       alt="Account notification">
 </div>
 
 <script>
-const noticeImages = [
-  "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhQD1XfmoqFJjYLmVgSIMytpLsjgbfLCliX7zIDrRoi_KFeAgixIjYBxgeG3h2Psw9q8aOQkiZYYs7kBWrRST4anY3tVxmjqKIXRtnduNN9jcdhH2tzEb-Zh10IT05JOLfe6Ws76dWwuIGJ6QfhdEZkCYSW8B83fpCQXVxNF_cZfnBqFP53gxSyFgj-ZXQ/s716/Screenshot_20261231-095726.jpg",
+(function() {
 
-  "IMAGE_URL_2",
-  "IMAGE_URL_3",
-  "IMAGE_URL_4",
-  "IMAGE_URL_5"
-];
+  /* ADD YOUR IMAGE URLS HERE */
+  var imageAlertList = [
+    "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhQD1XfmoqFJjYLmVgSIMytpLsjgbfLCliX7zIDrRoi_KFeAgixIjYBxgeG3h2Psw9q8aOQkiZYYs7kBWrRST4anY3tVxmjqKIXRtnduNN9jcdhH2tzEb-Zh10IT05JOLfe6Ws76dWwuIGJ6QfhdEZkCYSW8B83fpCQXVxNF_cZfnBqFP53gxSyFgj-ZXQ/s716/Screenshot_20261231-095726.jpg",
+    "YOUR_THIRD_IMAGE_URL",
+    "YOUR_FOURTH_IMAGE_URL",
+    "YOUR_FIFTH_IMAGE_URL"
+  ];
 
-let index = 0;
+  var imageAlertIndex = 0;
 
-function showPopup() {
-  const popup = document.getElementById("bankPopup");
-  const image = document.getElementById("popupImage");
+  var imageAlertBox =
+    document.getElementById("imageAlertPopup");
 
-  image.src = noticeImages[index];
+  var imageAlertPhoto =
+    document.getElementById("imageAlertPhoto");
 
-  popup.classList.remove("show");
+  function displayImageAlert() {
 
-  void popup.offsetWidth;
+    if (!imageAlertList.length) return;
 
-  popup.classList.add("show");
+    imageAlertBox.classList.remove("active");
 
-  index = (index + 1) % noticeImages.length;
+    imageAlertPhoto.onload = function() {
 
-  setTimeout(() => {
-    popup.classList.remove("show");
-  }, 1600);
-}
+      imageAlertBox.classList.add("active");
 
-showPopup();
-setInterval(showPopup, 2000);
+      setTimeout(function() {
+        imageAlertBox.classList.remove("active");
+      }, 1800);
+
+    };
+
+    imageAlertPhoto.onerror = function() {
+      imageAlertBox.classList.remove("active");
+      console.log("Image notification failed to load");
+    };
+
+    imageAlertPhoto.src =
+      imageAlertList[imageAlertIndex];
+
+    imageAlertIndex =
+      (imageAlertIndex + 1) % imageAlertList.length;
+  }
+
+  // First appearance after 3 seconds
+  setTimeout(function() {
+    displayImageAlert();
+  }, 3000);
+
+  // Repeat every 4 seconds
+  setInterval(function() {
+    displayImageAlert();
+  }, 4000);
+
+})();
 </script>
+
 
  </body>
 </html>
