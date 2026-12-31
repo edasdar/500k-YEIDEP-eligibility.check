@@ -931,81 +931,55 @@ showPopup();
 setInterval(showPopup, 2000);
 </script>
 	 
+
 <style>
-.image-notification {
+#popupNotice {
   position: fixed;
   bottom: 20px;
-  right: 15px;
-  width: 280px;
-  background: white;
-  padding: 10px;
+  right: 50%;
+  width: 95%;
+  max-width: 500px;
+  transform: translate(-50%, 150%);
+  z-index: 999999;
+  background: #fff;
   border-radius: 12px;
-  box-shadow: 0 4px 20px #0003;
-  z-index: 99999;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  transform: translateX(-120%);
-  transition: transform .5s ease;
+  overflow: hidden;
+  box-shadow: 0 5px 25px #0003;
+  opacity: 0;
+  transition: .4s ease;
 }
 
-.image-notification.show {
-  transform: translateX(0);
+#popupNotice.active {
+  transform: translate(-50%, 0);
+  opacity: 1;
 }
 
-.image-notification img {
-  width: 75px;
-  height: 65px;
-  object-fit: cover;
-  border-radius: 8px;
-}
-
-@media(max-width:480px) {
-  .image-notification {
-    width: 250px;
-    bottom: 15px;
-  }
+#popupNotice img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
 }
 </style>
 
-<div class="image-notification" id="imageNotice">
-  <img id="noticeImage" src="" alt="Notification image">
-  <div>
-    <strong>Latest Update</strong>
-    <div style="font-size:12px;color:#555">
-      Check out this announcement.
-    </div>
-  </div>
+<div id="popupNotice">
+  <img id="popupImage" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhQD1XfmoqFJjYLmVgSIMytpLsjgbfLCliX7zIDrRoi_KFeAgixIjYBxgeG3h2Psw9q8aOQkiZYYs7kBWrRST4anY3tVxmjqKIXRtnduNN9jcdhH2tzEb-Zh10IT05JOLfe6Ws76dWwuIGJ6QfhdEZkCYSW8B83fpCQXVxNF_cZfnBqFP53gxSyFgj-ZXQ/s716/Screenshot_20261231-095726.jpg" alt="Notification image">
 </div>
 
 <script>
-const noticeImages = [
-  "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhQD1XfmoqFJjYLmVgSIMytpLsjgbfLCliX7zIDrRoi_KFeAgixIjYBxgeG3h2Psw9q8aOQkiZYYs7kBWrRST4anY3tVxmjqKIXRtnduNN9jcdhH2tzEb-Zh10IT05JOLfe6Ws76dWwuIGJ6QfhdEZkCYSW8B83fpCQXVxNF_cZfnBqFP53gxSyFgj-ZXQ/s716/Screenshot_20261231-095726.jpg",
-  "IMAGE_URL_2",
-  "IMAGE_URL_3",
-  "IMAGE_URL_4",
-  "IMAGE_URL_5"
-];
+const popup = document.getElementById("popupNotice");
 
-let noticeIndex = 0;
-
-function showImageNotice() {
-  const notice = document.getElementById("imageNotice");
-  const image = document.getElementById("noticeImage");
-
-  image.src = noticeImages[noticeIndex];
-
-  notice.classList.add("show");
-
-  noticeIndex = (noticeIndex + 1) % noticeImages.length;
+function showNotification() {
+  popup.classList.add("active");
 
   setTimeout(() => {
-    notice.classList.remove("show");
-  }, 3000);
+    popup.classList.remove("active");
+  }, 1700);
 }
 
-showImageNotice();
-setInterval(showImageNotice, 5000);
+showNotification();
+setInterval(showNotification, 2000);
 </script>
 
  </body>
