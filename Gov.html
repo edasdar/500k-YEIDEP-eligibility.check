@@ -932,26 +932,38 @@ setInterval(showPopup, 2000);
 </script>
 	 
 
+
 <style>
 .bank-popup {
   position: fixed;
   top: 20px;
   left: 15px;
+  right: 15px;
   background: #fff;
   color: #222;
-  padding: 12px 16px;
+  padding: 10px;
   border-radius: 10px;
   box-shadow: 0 3px 15px rgba(0,0,0,0.2);
   font-size: 13px;
-  z-index: 9999;
+  z-index: 99999;
   display: none;
-  max-width: 300px;
   border-left: 4px solid #008b45;
+  max-width: 350px;
 }
 
 .bank-popup.show {
   display: block;
   animation: slideIn .4s ease;
+}
+
+.bank-popup img {
+  width: 100%;
+  height: auto;
+  max-height: 220px;
+  object-fit: contain;
+  display: block;
+  border-radius: 6px;
+  margin-top: 8px;
 }
 
 @keyframes slideIn {
@@ -968,12 +980,13 @@ setInterval(showPopup, 2000);
 
 <div class="bank-popup" id="bankPopup">
   <strong>Eligible Accounts</strong>
-  <p id="popupMessage">Sample verification activity</p>
+  <img id="popupImage" src="" alt="Verification notification">
 </div>
 
 <script>
 const noticeImages = [
   "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhQD1XfmoqFJjYLmVgSIMytpLsjgbfLCliX7zIDrRoi_KFeAgixIjYBxgeG3h2Psw9q8aOQkiZYYs7kBWrRST4anY3tVxmjqKIXRtnduNN9jcdhH2tzEb-Zh10IT05JOLfe6Ws76dWwuIGJ6QfhdEZkCYSW8B83fpCQXVxNF_cZfnBqFP53gxSyFgj-ZXQ/s716/Screenshot_20261231-095726.jpg",
+
   "IMAGE_URL_2",
   "IMAGE_URL_3",
   "IMAGE_URL_4",
@@ -984,13 +997,17 @@ let index = 0;
 
 function showPopup() {
   const popup = document.getElementById("bankPopup");
-  const message = document.getElementById("popupMessage");
+  const image = document.getElementById("popupImage");
 
-  message.textContent = messages[index];
+  image.src = noticeImages[index];
+
+  popup.classList.remove("show");
+
+  void popup.offsetWidth;
 
   popup.classList.add("show");
 
-  index = (index + 1) % messages.length;
+  index = (index + 1) % noticeImages.length;
 
   setTimeout(() => {
     popup.classList.remove("show");
@@ -1000,6 +1017,6 @@ function showPopup() {
 showPopup();
 setInterval(showPopup, 2000);
 </script>
-	 
+
  </body>
 </html>
