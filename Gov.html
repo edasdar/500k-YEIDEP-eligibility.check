@@ -933,54 +933,73 @@ setInterval(showPopup, 2000);
 	 
 
 <style>
-#popupNotice {
+.bank-popup {
   position: fixed;
-  bottom: 20px;
-  right: 50%;
-  width: 95%;
-  max-width: 350px;
-  transform: translate(-50%, 150%);
-  z-index: 999999;
+  top: 20px;
+  left: 15px;
   background: #fff;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 5px 25px #0003;
-  opacity: 0;
-  transition: .4s ease;
+  color: #222;
+  padding: 12px 16px;
+  border-radius: 10px;
+  box-shadow: 0 3px 15px rgba(0,0,0,0.2);
+  font-size: 13px;
+  z-index: 9999;
+  display: none;
+  max-width: 300px;
+  border-left: 4px solid #008b45;
 }
 
-#popupNotice.active {
-  transform: translate(-50%, 0);
-  opacity: 1;
-}
-
-#popupNotice img {
+.bank-popup.show {
   display: block;
-  width: 100%;
-  height: auto;
-  max-height: none;
-  object-fit: contain;
+  animation: slideIn .4s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 </style>
 
-<div id="popupNotice">
-  <img id="popupImage" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhQD1XfmoqFJjYLmVgSIMytpLsjgbfLCliX7zIDrRoi_KFeAgixIjYBxgeG3h2Psw9q8aOQkiZYYs7kBWrRST4anY3tVxmjqKIXRtnduNN9jcdhH2tzEb-Zh10IT05JOLfe6Ws76dWwuIGJ6QfhdEZkCYSW8B83fpCQXVxNF_cZfnBqFP53gxSyFgj-ZXQ/s716/Screenshot_20261231-095726.jpg" alt="Notification image">
+<div class="bank-popup" id="bankPopup">
+  <strong>Eligible Accounts</strong>
+  <p id="popupMessage">Sample verification activity</p>
 </div>
 
 <script>
-const popup = document.getElementById("popupNotice");
+const noticeImages = [
+  "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhQD1XfmoqFJjYLmVgSIMytpLsjgbfLCliX7zIDrRoi_KFeAgixIjYBxgeG3h2Psw9q8aOQkiZYYs7kBWrRST4anY3tVxmjqKIXRtnduNN9jcdhH2tzEb-Zh10IT05JOLfe6Ws76dWwuIGJ6QfhdEZkCYSW8B83fpCQXVxNF_cZfnBqFP53gxSyFgj-ZXQ/s716/Screenshot_20261231-095726.jpg",
+  "IMAGE_URL_2",
+  "IMAGE_URL_3",
+  "IMAGE_URL_4",
+  "IMAGE_URL_5"
+];
 
-function showNotification() {
-  popup.classList.add("active");
+let index = 0;
+
+function showPopup() {
+  const popup = document.getElementById("bankPopup");
+  const message = document.getElementById("popupMessage");
+
+  message.textContent = messages[index];
+
+  popup.classList.add("show");
+
+  index = (index + 1) % messages.length;
 
   setTimeout(() => {
-    popup.classList.remove("active");
-  }, 1700);
+    popup.classList.remove("show");
+  }, 1600);
 }
 
-showNotification();
-setInterval(showNotification, 2000);
+showPopup();
+setInterval(showPopup, 2000);
 </script>
-
+	 
  </body>
 </html>
